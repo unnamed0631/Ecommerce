@@ -178,7 +178,7 @@ const AdminOverview = ({ active }: AdminOverviewProps) => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                      <p className="text-[11px] font-semibold tracking-[0.16em] text-slate-400 uppercase">
                         {card.label}
                       </p>
                       <p

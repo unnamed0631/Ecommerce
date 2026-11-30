@@ -17,32 +17,32 @@ const SideSearchBar = ({ onSubmit, onFilterChange, productsLength }: SideSearchB
   const priceOptions = [10, 20, 50, 100] as const;
 
   return (
-    <aside className="w-64 border-l shadow-2xl border-gray-200 p-4 space-y-6 max-sm:hidden block">
+    <aside className="block w-64 space-y-6 border-l border-gray-200 p-4 shadow-2xl max-sm:hidden">
       {/* Refine By */}
       <section>
-        <h2 className="text-lg font-semibold mb-2">Refine by</h2>
-        <div className="flex items-center space-x-2 mb-2">
+        <h2 className="mb-2 text-lg font-semibold">Refine by</h2>
+        <div className="mb-2 flex items-center space-x-2">
           <input type="checkbox" id="premiumSale" />
           <label htmlFor="premiumSale" className="flex items-center space-x-1 text-sm">
             <Star className="h-4 w-4 shrink-0 text-yellow-500" fill="currentColor" />
             <span>Premium Member Exclusive Sale</span>
           </label>
         </div>
-        <div className="flex items-center space-x-2 mb-2">
+        <div className="mb-2 flex items-center space-x-2">
           <input type="checkbox" id="onSale" />
           <label htmlFor="onSale" className="flex items-center space-x-1 text-sm">
             <Tag className="h-4 w-4 shrink-0 text-red-500" />
             <span>On Sale</span>
           </label>
         </div>
-        <div className="flex items-center space-x-2 mb-2">
+        <div className="mb-2 flex items-center space-x-2">
           <input type="checkbox" id="freeShipping" />
           <label htmlFor="freeShipping" className="flex items-center space-x-1 text-sm">
             <Truck className="h-4 w-4 shrink-0 text-blue-500" />
             <span>Free Shipping</span>
           </label>
         </div>
-        <div className="flex items-center space-x-2 mb-2">
+        <div className="mb-2 flex items-center space-x-2">
           <input type="checkbox" id="inStock" />
           <label htmlFor="inStock" className="flex items-center space-x-1 text-sm">
             <Check className="h-4 w-4 shrink-0 text-green-600" />
@@ -60,8 +60,8 @@ const SideSearchBar = ({ onSubmit, onFilterChange, productsLength }: SideSearchB
 
       {/* Release Month */}
       <section>
-        <h2 className="text-lg font-semibold mb-2">Release Month</h2>
-        <select className="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+        <h2 className="mb-2 text-lg font-semibold">Release Month</h2>
+        <select className="w-full rounded border border-gray-300 px-2 py-1 text-sm">
           <option value="">-</option>
           <option value="January">January</option>
           <option value="February">February</option>
@@ -71,8 +71,8 @@ const SideSearchBar = ({ onSubmit, onFilterChange, productsLength }: SideSearchB
 
       {/* Price */}
       <section>
-        <h2 className="text-lg font-semibold mb-2">Price</h2>
-        <form onSubmit={handleSubmit} className="text-sm space-y-2">
+        <h2 className="mb-2 text-lg font-semibold">Price</h2>
+        <form onSubmit={handleSubmit} className="space-y-2 text-sm">
           <div>
             <input
               onChange={onFilterChange}
@@ -103,21 +103,21 @@ const SideSearchBar = ({ onSubmit, onFilterChange, productsLength }: SideSearchB
             );
           })}
           {/* Custom Price Range */}
-          <div className="flex items-center mt-2 gap-2">
+          <div className="mt-2 flex items-center gap-2">
             <input
               type="number"
               name="minPrice"
               placeholder="$"
-              className="w-16 border border-gray-300 rounded px-1 text-sm"
+              className="w-16 rounded border border-gray-300 px-1 text-sm"
             />
             <span className="text-gray-500">-</span>
             <input
               type="number"
               name="maxPrice"
               placeholder="$"
-              className="w-16 border border-gray-300 rounded px-1 text-sm"
+              className="w-16 rounded border border-gray-300 px-1 text-sm"
             />
-            <button type="submit" className="bg-blue-600 text-white text-sm px-3 py-1 rounded">
+            <button type="submit" className="rounded bg-blue-600 px-3 py-1 text-sm text-white">
               Go
             </button>
           </div>

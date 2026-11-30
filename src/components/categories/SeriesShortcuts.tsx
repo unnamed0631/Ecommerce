@@ -13,11 +13,11 @@ const SeriesShortcuts = () => (
           <Link
             key={series.name}
             to={series.path}
-            className="noEffect group inline-flex items-center gap-2 rounded-full border border-gray-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:border-primary/30 hover:bg-blue-50 hover:text-primary"
+            className="noEffect group hover:border-primary/30 hover:text-primary inline-flex items-center gap-2 rounded-full border border-gray-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-blue-50"
           >
-            <span className="h-2 w-2 rounded-full bg-primary transition-transform group-hover:scale-125" />
+            <span className="bg-primary h-2 w-2 rounded-full transition-transform group-hover:scale-125" />
             {series.name}
-            <ArrowUpRight className="h-3.5 w-3.5 text-gray-400 transition-colors group-hover:text-primary" />
+            <ArrowUpRight className="group-hover:text-primary h-3.5 w-3.5 text-gray-400 transition-colors" />
           </Link>
         ))}
       </div>

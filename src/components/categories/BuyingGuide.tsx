@@ -41,7 +41,7 @@ const BuyingGuide = () => (
           key={title}
           className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-primary">
+          <span className="text-primary flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50">
             <Icon className="h-5 w-5" />
           </span>
           <h3 className="mt-5 text-lg font-bold text-gray-900">{title}</h3>
@@ -61,7 +61,7 @@ const BuyingGuide = () => (
       </div>
       <Link
         to="/products"
-        className="noEffect inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90"
+        className="noEffect bg-primary hover:bg-primary/90 inline-flex w-fit items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors"
       >
         Browse all products
         <ArrowRight className="h-4 w-4" />

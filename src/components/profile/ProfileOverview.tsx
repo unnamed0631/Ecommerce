@@ -25,7 +25,7 @@ const ProfileOverview = ({ user, profile, orders }: ProfileOverviewProps) => {
           <div className="min-w-0">
             <h2 className="truncate text-2xl font-bold text-white sm:text-3xl">{displayName}</h2>
             <p className="mt-1 truncate text-indigo-100">{email}</p>
-            <p className="mt-1 text-xs uppercase tracking-widest text-indigo-100/80">
+            <p className="mt-1 text-xs tracking-widest text-indigo-100/80 uppercase">
               {user?.role ?? "USER"}
             </p>
           </div>
@@ -48,7 +48,7 @@ const ProfileOverview = ({ user, profile, orders }: ProfileOverviewProps) => {
       </div>
 
       <div className="mt-6">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500">About</h3>
+        <h3 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">About</h3>
         <p className="mt-2 whitespace-pre-line text-gray-700">{bio}</p>
       </div>
     </div>

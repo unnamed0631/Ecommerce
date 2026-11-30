@@ -19,20 +19,20 @@ const Cart = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h1 className="mb-8 text-3xl font-bold text-gray-900">Shopping Cart</h1>
 
         {cart.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-6 text-center">
+          <div className="rounded-lg bg-white p-6 text-center shadow">
             <p className="text-gray-500">Your cart is empty</p>
-            <Link to="/" className="text-indigo-600 hover:text-indigo-800 mt-4 inline-block">
+            <Link to="/" className="mt-4 inline-block text-indigo-600 hover:text-indigo-800">
               Continue Shopping
             </Link>
           </div>
         ) : (
           <div className="space-y-8">
             {cart.map((item) => (
-              <div key={item._id} className="bg-white rounded-lg shadow p-6 flex items-center">
+              <div key={item._id} className="flex items-center rounded-lg bg-white p-6 shadow">
                 <ProductImage
                   src={item.image}
                   size="256.256"
@@ -53,20 +53,20 @@ const Cart = () => {
                   <div className="mt-4 flex items-center">
                     <button
                       onClick={() => dispatch(DECREASE_QTY(item._id))}
-                      className="px-3 py-1 border rounded-l cursor-pointer active:brightness-90 bg-white duration-100"
+                      className="cursor-pointer rounded-l border bg-white px-3 py-1 duration-100 active:brightness-90"
                     >
                       -
                     </button>
-                    <span className="px-4 py-1 border-t border-b">{item.qty}</span>
+                    <span className="border-t border-b px-4 py-1">{item.qty}</span>
                     <button
                       onClick={() => dispatch(INCREASE_QTY(item._id))}
-                      className="px-3 py-1 border rounded-r cursor-pointer active:brightness-90 bg-white duration-100"
+                      className="cursor-pointer rounded-r border bg-white px-3 py-1 duration-100 active:brightness-90"
                     >
                       +
                     </button>
                     <button
                       onClick={() => dispatch(DELETE_ITEM(item._id))}
-                      className="ml-4 text-red-600 hover:text-red-800 cursor-pointer active:text-red-900 bg-white duration-100"
+                      className="ml-4 cursor-pointer bg-white text-red-600 duration-100 hover:text-red-800 active:text-red-900"
                     >
                       Remove
                     </button>
@@ -75,14 +75,14 @@ const Cart = () => {
               </div>
             ))}
 
-            <div className="bg-white rounded-lg shadow p-6">
-              <div className="flex justify-between items-center">
+            <div className="rounded-lg bg-white p-6 shadow">
+              <div className="flex items-center justify-between">
                 <span className="text-xl font-semibold">Total:</span>
                 <span className="text-2xl font-bold">${calculateTotal()}</span>
               </div>
               <Link
                 to="/checkout"
-                className="mt-4 w-full bg-indigo-600 text-white py-3 px-4 rounded-lg hover:bg-indigo-700 flex items-center justify-center"
+                className="mt-4 flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-3 text-white hover:bg-indigo-700"
               >
                 Proceed to Checkout
               </Link>

@@ -193,7 +193,7 @@ const ProductFormModal = ({ product, saving, error, onSave, onCancel }: ProductF
         </div>
 
         <fieldset className="rounded-2xl border border-white/10 bg-slate-950/30 p-4">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <legend className="px-1 text-xs font-semibold tracking-wider text-slate-400 uppercase">
             Description
           </legend>
 
@@ -242,7 +242,7 @@ const ProductFormModal = ({ product, saving, error, onSave, onCancel }: ProductF
           </div>
         </fieldset>
 
-        <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex flex-col-reverse gap-3 border-t border-white/10 bg-slate-900/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:flex-row sm:justify-end sm:px-6">
+        <div className="sticky bottom-0 -mx-5 mt-6 -mb-5 flex flex-col-reverse gap-3 border-t border-white/10 bg-slate-900/95 px-5 py-4 backdrop-blur sm:-mx-6 sm:-mb-6 sm:flex-row sm:justify-end sm:px-6">
           <button
             type="button"
             onClick={onCancel}

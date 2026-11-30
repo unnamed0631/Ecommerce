@@ -69,7 +69,7 @@ const StatusSelect = ({ value, updating, disabled, onChange }: StatusSelectProps
         const nextStatus = event.target.value;
         if (isOrderStatus(nextStatus)) onChange(nextStatus);
       }}
-      className="cursor-pointer rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-wait disabled:opacity-50"
+      className="cursor-pointer rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none disabled:cursor-wait disabled:opacity-50"
     >
       {ORDER_STATUSES.map((status) => (
         <option key={status} value={status}>
@@ -201,7 +201,7 @@ const AdminOrders = ({ active }: AdminOrdersProps) => {
         <div className="flex items-center gap-2">
           <label
             htmlFor="admin-order-status-filter"
-            className="text-[11px] font-semibold uppercase tracking-wider text-slate-500"
+            className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"
           >
             Status
           </label>
@@ -209,7 +209,7 @@ const AdminOrders = ({ active }: AdminOrdersProps) => {
             id="admin-order-status-filter"
             value={statusFilter}
             onChange={(event) => handleFilterChange(event.target.value)}
-            className="cursor-pointer rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 text-sm text-slate-200 transition-colors focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
+            className="cursor-pointer rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 text-sm text-slate-200 transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
           >
             <option value="ALL">All statuses</option>
             {ORDER_STATUSES.map((status) => (
@@ -303,7 +303,7 @@ const AdminOrders = ({ active }: AdminOrdersProps) => {
           >
             <table className="w-full min-w-225 text-left text-sm">
               <thead>
-                <tr className="border-b border-white/10 bg-slate-950/40 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                <tr className="border-b border-white/10 bg-slate-950/40 text-[11px] tracking-[0.14em] text-slate-500 uppercase">
                   <th scope="col" className="px-5 py-3.5 font-semibold">
                     Order
                   </th>
@@ -428,7 +428,7 @@ const AdminOrders = ({ active }: AdminOrdersProps) => {
                   </div>
 
                   <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/5 pt-3">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                       Update status
                     </span>
                     <StatusSelect

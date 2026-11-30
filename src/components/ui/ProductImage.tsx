@@ -111,7 +111,7 @@ const ProductImage = ({
         >
           <ImageOff className={compactFallback ? "h-4 w-4" : "h-7 w-7"} />
           {!compactFallback && (
-            <span className="text-[10px] font-semibold uppercase tracking-wide">
+            <span className="text-[10px] font-semibold tracking-wide uppercase">
               Image unavailable
             </span>
           )}

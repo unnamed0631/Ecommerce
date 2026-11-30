@@ -37,12 +37,12 @@ const CategoryHero = () => (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+          <p className="text-primary text-xs font-semibold tracking-[0.28em] uppercase">
             AniMerch collections
           </p>
           <h1 className="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
             Anime Figure
-            <span className="block text-primary">Categories</span>
+            <span className="text-primary block">Categories</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
             Find your next collection. From dramatic 1/7 scale sculpts to cute and tiny Nendoroids
@@ -85,8 +85,8 @@ const CategoryHero = () => (
                     loading="eager"
                     className={layout.image}
                   />
-                  <div className="absolute left-3 top-3 rounded-2xl bg-black/40 backdrop-blur px-3 py-2 shadow-sm">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
+                  <div className="absolute top-3 left-3 rounded-2xl bg-black/40 px-3 py-2 shadow-sm backdrop-blur">
+                    <p className="text-[10px] font-semibold tracking-[0.22em] text-white uppercase">
                       {/*badge*/}
                       {feature.eyebrow}
                     </p>

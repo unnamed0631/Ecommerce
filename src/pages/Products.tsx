@@ -127,7 +127,7 @@ const Product = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-12 sm:pb-16">
+    <div className="bg-background min-h-screen pb-12 sm:pb-16">
       <div className="mx-auto w-full max-w-[1600px] px-4 pt-6 sm:px-6 lg:px-10">
         <h1 className="sr-only">Products</h1>
 
@@ -143,7 +143,7 @@ const Product = () => {
 
             {tagsParam && (
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 py-1.5 pl-3.5 pr-1.5 text-sm font-semibold text-indigo-700 ring-1 ring-indigo-100">
+                <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 py-1.5 pr-1.5 pl-3.5 text-sm font-semibold text-indigo-700 ring-1 ring-indigo-100">
                   Category: {tagsParam}
                   <button
                     type="button"
@@ -168,7 +168,7 @@ const Product = () => {
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-50 text-gray-400">
                     <Search className="h-6 w-6" />
                   </span>
-                  <h2 className="mt-4 text-lg font-semibold text-text">No products found</h2>
+                  <h2 className="text-text mt-4 text-lg font-semibold">No products found</h2>
                   <p className="mt-1 max-w-sm text-sm text-gray-500">
                     {searchQuery
                       ? `We couldn't find anything for “${searchQuery}”.`
@@ -176,7 +176,7 @@ const Product = () => {
                   </p>
                   <Link
                     to="/products"
-                    className="mt-5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+                    className="bg-primary hover:bg-primary/90 mt-5 rounded-xl px-4 py-2 text-sm font-semibold text-white transition-colors"
                   >
                     Browse all products
                   </Link>

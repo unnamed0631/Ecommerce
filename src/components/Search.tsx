@@ -115,7 +115,7 @@ const Search = () => {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="p-2 text-gray-500 hover:text-primary transition-colors cursor-pointer"
+        className="hover:text-primary cursor-pointer p-2 text-gray-500 transition-colors"
         aria-label="Search"
       >
         <SearchIcon className="h-6 w-6" />
@@ -125,7 +125,7 @@ const Search = () => {
         <AnimatePresence>
           {open && (
             <motion.div
-              className="fixed inset-0 z-9999 flex justify-center pt-24 px-4"
+              className="fixed inset-0 z-9999 flex justify-center px-4 pt-24"
               style={{ backgroundColor: "rgba(0,0,0,0.6)" }}
               onClick={handleBackdropClick}
               initial={{ opacity: 0 }}
@@ -134,7 +134,7 @@ const Search = () => {
               transition={{ duration: 0.2 }}
             >
               <motion.div
-                className="w-full max-w-xl h-fit"
+                className="h-fit w-full max-w-xl"
                 onClick={(e) => e.stopPropagation()}
                 initial={{ opacity: 0, y: -30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -143,7 +143,7 @@ const Search = () => {
               >
                 {/* Search bar */}
                 <div className="relative">
-                  <div className="flex items-center bg-white rounded-lg shadow-2xl">
+                  <div className="flex items-center rounded-lg bg-white shadow-2xl">
                     <SearchIcon className="ml-4 h-5 w-5 shrink-0 text-gray-400" />
                     <input
                       ref={inputRef}
@@ -152,11 +152,11 @@ const Search = () => {
                       onChange={handleInputChange}
                       onKeyDown={handleKeyDown}
                       placeholder="Search products..."
-                      className="w-full p-4 text-lg text-gray-900 bg-transparent outline-none rounded-lg"
+                      className="w-full rounded-lg bg-transparent p-4 text-lg text-gray-900 outline-none"
                     />
                     <button
                       onClick={closeModal}
-                      className="p-4 text-gray-400 hover:text-gray-600 shrink-0"
+                      className="shrink-0 p-4 text-gray-400 hover:text-gray-600"
                       aria-label="Close search"
                     >
                       <X className="h-5 w-5" />
@@ -165,10 +165,10 @@ const Search = () => {
 
                   {/* Results dropdown */}
                   {query.trim() && (
-                    <div className="bg-white mt-1 rounded-lg shadow-2xl overflow-hidden">
+                    <div className="mt-1 overflow-hidden rounded-lg bg-white shadow-2xl">
                       {productsLoading ? (
                         <div className="p-6 text-center text-gray-500">
-                          <div className="animate-spin inline-block w-5 h-5 border-2 border-gray-300 border-t-blue-600 rounded-full" />
+                          <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
                           <span className="ml-2">Searching...</span>
                         </div>
                       ) : results.length > 0 ? (
@@ -177,8 +177,7 @@ const Search = () => {
                             <li key={product._id}>
                               <button
                                 onClick={() => handleResultClick(product)}
-                                className="w-full flex items-center gap-4 p-3 hover:bg-gray-50 transition-colors text-left
-                                                                cursor-pointer"
+                                className="flex w-full cursor-pointer items-center gap-4 p-3 text-left transition-colors hover:bg-gray-50"
                               >
                                 <ProductImage
                                   src={product.image}
@@ -188,7 +187,7 @@ const Search = () => {
                                   compactFallback
                                 />
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-sm font-medium text-gray-900 truncate">
+                                  <p className="truncate text-sm font-medium text-gray-900">
                                     {product.title}
                                   </p>
                                   <p className="text-sm text-red-600">${product.price}</p>

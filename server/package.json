@@ -11,20 +11,21 @@
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
-    "dev": "bun --watch server.ts",
-    "start": "bun server.ts"
+    "dev": "bun --hot server.ts",
+    "start": "bun server.ts",
+    "format": "bun fmt"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "hono": "^4.13.13",
+    "hono": "^4.13.23",
     "hono-rate-limiter": "^0.5.4",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.11.4",
+    "mongoose": "^9.13.1",
     "ora": "^9.4.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.4.5",
     "@types/jsonwebtoken": "^9.0.10",
     "typescript": "^7.0.2"
   },

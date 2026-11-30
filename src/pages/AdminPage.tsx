@@ -75,7 +75,7 @@ const AdminPage = () => {
           <header className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl shadow-slate-950/40 sm:p-8">
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-200">
+                <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-indigo-200 uppercase">
                   <ShieldIcon className="h-3.5 w-3.5" />
                   Admin console
                 </span>
@@ -88,7 +88,7 @@ const AdminPage = () => {
               </div>
 
               <div className="flex items-center gap-3 self-start rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 lg:self-auto">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-sm font-bold uppercase text-indigo-200">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-sm font-bold text-indigo-200 uppercase">
                   {initial}
                 </span>
                 <div className="min-w-0">
@@ -117,7 +117,7 @@ const AdminPage = () => {
                   aria-selected={isActive}
                   aria-controls={`admin-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className="relative shrink-0 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60"
+                  className="relative shrink-0 cursor-pointer rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400/60 focus-visible:outline-none"
                 >
                   {isActive && (
                     <motion.span

@@ -75,10 +75,10 @@ const Particles = () => {
 
 const AnimeFigure = () => {
   return (
-    <div className="w-full h-full min-h-100 md:min-h-screen relative">
+    <div className="relative h-full min-h-100 w-full md:min-h-screen">
       {/* glow */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
         style={{ transform: "translateY(-5%)" }}
       >
         <div

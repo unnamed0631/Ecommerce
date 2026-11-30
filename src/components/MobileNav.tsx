@@ -146,7 +146,7 @@ const MobileNav = ({
         >
           <ShoppingCart className="h-6 w-6" />
           {cartCount > 0 && (
-            <span className="absolute right-0.5 top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-orange-400 px-1 text-[10px] font-bold leading-none text-white">
+            <span className="absolute top-0.5 right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-orange-400 px-1 text-[10px] leading-none font-bold text-white">
               {cartCount > 99 ? "99+" : cartCount}
             </span>
           )}
@@ -219,7 +219,7 @@ const MobileNav = ({
                   <div aria-hidden="true" className="mx-auto h-1.5 w-12 rounded-full bg-gray-200" />
                 </div>
 
-                <div className="px-4 mt-3">
+                <div className="mt-3 px-4">
                   <nav aria-label="Mobile" className="grid grid-cols-2 gap-2">
                     {NAV_ITEMS.map(({ label, to, Icon, isActive }) => {
                       const active = isActive(pathname);

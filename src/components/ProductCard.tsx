@@ -36,9 +36,9 @@ const ProductCard = ({ product, imageSize }: ProductCardProps) => {
             className="aspect-square w-full"
             imgClassName="group-hover:scale-105"
           />
-          <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+          <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
             {product.isNewProduct && (
-              <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+              <span className="bg-accent rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm">
                 New
               </span>
             )}
@@ -51,7 +51,7 @@ const ProductCard = ({ product, imageSize }: ProductCardProps) => {
         </div>
 
         <div className="p-3 sm:p-4">
-          <h3 className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-text sm:text-base">
+          <h3 className="text-text line-clamp-2 min-h-10 text-sm leading-5 font-semibold sm:text-base">
             {title}
           </h3>
           <div className="mt-1">
@@ -65,7 +65,7 @@ const ProductCard = ({ product, imageSize }: ProductCardProps) => {
                 <span className="text-xs text-gray-400 line-through">${price}</span>
               </>
             ) : (
-              <span className="text-base font-bold text-text">${price}</span>
+              <span className="text-text text-base font-bold">${price}</span>
             )}
           </div>
         </div>
@@ -75,7 +75,7 @@ const ProductCard = ({ product, imageSize }: ProductCardProps) => {
         <Link
           to={`/product/${_id}`}
           state={{ productData: product }}
-          className="inline-flex w-full items-center justify-center rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary/90 sm:text-sm"
+          className="bg-primary hover:bg-primary/90 inline-flex w-full items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold text-white transition-colors sm:text-sm"
         >
           View details
         </Link>

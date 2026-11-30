@@ -59,7 +59,7 @@ export default function FlyToCart({ product }: FlyToCartProps) {
       onClick={handleAddToCart}
       aria-label="Add to cart"
       title="Add to cart"
-      className="absolute bottom-2 right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-gray-800 shadow-md backdrop-blur transition-all hover:bg-indigo-600 hover:text-white sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+      className="absolute right-2 bottom-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-gray-800 shadow-md backdrop-blur transition-all hover:bg-indigo-600 hover:text-white sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
     >
       <ShoppingCart className="h-4.5 w-4.5" />
     </button>

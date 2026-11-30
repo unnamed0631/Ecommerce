@@ -22,7 +22,7 @@ const CategoryCard = ({ category, priority = false }: CategoryCardProps) => (
         sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
       />
-      <span className="absolute left-4 top-4 rounded-full bg-black/40 text-white backdrop-blur px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em]">
+      <span className="absolute top-4 left-4 rounded-full bg-black/40 px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-white uppercase backdrop-blur">
         {category.badge}
       </span>
     </div>
@@ -32,7 +32,7 @@ const CategoryCard = ({ category, priority = false }: CategoryCardProps) => (
       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-gray-600">
         {category.description}
       </p>
-      <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-primary">
+      <span className="text-primary mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold">
         Explore collection
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </span>

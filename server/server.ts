@@ -63,12 +63,13 @@ async function start(): Promise<void> {
 
   const server = Bun.serve({
     development: Bun.env.NODE_ENV !== "production",
+    hostname: "localhost",
     port: env.PORT ?? 3000,
     fetch: app.fetch,
     maxRequestBodySize: 16 * 1024 * 1024,
   });
 
-  console.log(`Server running on http://${server.hostname}:${server.port}`);
+  console.log(`Server running on ${server.url}`);
 }
 
 if (import.meta.main) {

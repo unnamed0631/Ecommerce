@@ -54,7 +54,7 @@ const OrderHistory = ({ orders }: OrderHistoryProps) => {
           >
             <header className="flex flex-col gap-2 border-b border-gray-100 bg-gray-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
+                <p className="text-xs font-bold tracking-widest text-gray-500 uppercase">
                   Order #{order._id.slice(-8)}
                 </p>
                 <p className="mt-1 text-sm font-medium text-gray-900">

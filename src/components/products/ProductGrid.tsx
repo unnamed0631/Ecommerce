@@ -49,7 +49,7 @@ const ProductGridCard = memo(function ProductGridCard({ product }: { product: Pr
 
         <div className="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-2">
           {product.isNewProduct ? (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+            <span className="bg-accent rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm">
               New
             </span>
           ) : (
@@ -68,7 +68,7 @@ const ProductGridCard = memo(function ProductGridCard({ product }: { product: Pr
         <Link
           to={`/product/${product._id}`}
           state={{ productData: product }}
-          className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-text transition-colors hover:text-primary sm:text-base"
+          className="text-text hover:text-primary line-clamp-2 min-h-10 text-sm leading-5 font-semibold transition-colors sm:text-base"
         >
           {product.title}
         </Link>
@@ -86,7 +86,7 @@ const ProductGridCard = memo(function ProductGridCard({ product }: { product: Pr
               <span className="text-xs text-gray-400 line-through">${product.price}</span>
             </>
           ) : (
-            <span className="text-sm font-bold text-text sm:text-base">${product.price}</span>
+            <span className="text-text text-sm font-bold sm:text-base">${product.price}</span>
           )}
         </div>
       </div>

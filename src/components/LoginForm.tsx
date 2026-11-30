@@ -41,7 +41,7 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto">
+    <div className="mx-auto w-full max-w-md">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">Welcome back</h1>
         <p className="mt-2 text-gray-600">Sign in to your account to continue</p>
@@ -49,14 +49,14 @@ const LoginForm = () => {
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
         {serverError && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {serverError}
           </div>
         )}
 
         {/* Email */}
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
             Email address
           </label>
           <input
@@ -64,11 +64,11 @@ const LoginForm = () => {
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
-            className={`w-full px-4 py-3 rounded-lg border ${
+            className={`w-full rounded-lg border px-4 py-3 ${
               errors.email
                 ? "border-red-400 focus:ring-red-400"
                 : "border-gray-300 focus:ring-indigo-500"
-            } focus:outline-none focus:ring-2 focus:ring-offset-0 transition-colors duration-200`}
+            } transition-colors duration-200 focus:ring-2 focus:ring-offset-0 focus:outline-none`}
             {...register("email")}
           />
           {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
@@ -76,7 +76,7 @@ const LoginForm = () => {
 
         {/* Password */}
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-700">
             Password
           </label>
           <input
@@ -84,11 +84,11 @@ const LoginForm = () => {
             type="password"
             autoComplete="current-password"
             placeholder="Enter your password"
-            className={`w-full px-4 py-3 rounded-lg border ${
+            className={`w-full rounded-lg border px-4 py-3 ${
               errors.password
                 ? "border-red-400 focus:ring-red-400"
                 : "border-gray-300 focus:ring-indigo-500"
-            } focus:outline-none focus:ring-2 focus:ring-offset-0 transition-colors duration-200`}
+            } transition-colors duration-200 focus:ring-2 focus:ring-offset-0 focus:outline-none`}
             {...register("password")}
           />
           {errors.password && (
@@ -100,7 +100,7 @@ const LoginForm = () => {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-lg transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 font-medium text-white transition-colors duration-200 hover:bg-indigo-700 active:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading && <Loader2 className="h-5 w-5 animate-spin" />}
           {isLoading ? "Signing in..." : "Sign in"}
@@ -111,7 +111,7 @@ const LoginForm = () => {
         Don't have an account?{" "}
         <Link
           to="/register"
-          className="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200"
+          className="font-medium text-indigo-600 transition-colors duration-200 hover:text-indigo-800"
         >
           Create one
         </Link>

@@ -9,7 +9,7 @@ interface SectionHeadingProps {
 const heading = (title: string, eyebrow?: string) => (
   <div>
     {eyebrow && (
-      <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
+      <p className="text-primary text-[11px] font-semibold tracking-[0.24em] uppercase">
         {eyebrow}
       </p>
     )}

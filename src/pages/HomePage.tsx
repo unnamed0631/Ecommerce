@@ -38,14 +38,14 @@ const ProductRail = ({
     <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+          <p className="text-primary text-[11px] font-semibold tracking-[0.22em] uppercase">
             {eyebrow}
           </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-text sm:text-3xl">{title}</h2>
+          <h2 className="text-text mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
         </div>
         <Link
           to={href}
-          className="noEffect inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-sm transition-colors hover:border-primary/30 hover:text-primary sm:text-sm"
+          className="noEffect hover:border-primary/30 hover:text-primary inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 shadow-sm transition-colors sm:text-sm"
         >
           {linkLabel}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,7 +88,7 @@ const HomePage = () => {
   }, [loadHomeProducts, loadPopularProducts, loadNewestProducts]);
 
   return (
-    <div className="min-h-screen bg-background pb-12 sm:pb-16">
+    <div className="bg-background min-h-screen pb-12 sm:pb-16">
       <section className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
         <Carousel />
       </section>

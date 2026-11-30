@@ -6,7 +6,7 @@ const StarVotes = ({ product }: { product: Product }) => {
   const { average, votes } = ratingStats(product.ratings);
 
   return (
-    <div className="flex items-center mb-2">
+    <div className="mb-2 flex items-center">
       <div className="flex items-center">
         {Array.from({ length: 5 }, (_, i) => (
           <Star
@@ -17,7 +17,7 @@ const StarVotes = ({ product }: { product: Product }) => {
           />
         ))}
       </div>
-      <span className="text-gray-500 text-xs ml-1">({votes})</span>
+      <span className="ml-1 text-xs text-gray-500">({votes})</span>
     </div>
   );
 };

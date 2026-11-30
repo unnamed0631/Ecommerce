@@ -63,7 +63,7 @@ const Pagination = ({ page, pages }: PaginationProps) => {
     "inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
-    <nav aria-label="Pagination" className="w-full my-8 flex justify-center">
+    <nav aria-label="Pagination" className="my-8 flex w-full justify-center">
       <div className="flex flex-wrap items-center justify-center gap-1">
         <button
           type="button"

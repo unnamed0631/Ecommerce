@@ -66,7 +66,7 @@ const ProfileTabs = ({
               aria-selected={isActive}
               aria-controls={`profile-panel-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
-              className="relative flex-1 shrink-0 cursor-pointer whitespace-nowrap rounded-xl px-2.5 py-2 text-center text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 sm:text-sm md:flex-none md:px-4 md:py-2.5 md:text-left"
+              className="relative flex-1 shrink-0 cursor-pointer rounded-xl px-2.5 py-2 text-center text-xs font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400/60 focus-visible:outline-none sm:text-sm md:flex-none md:px-4 md:py-2.5 md:text-left"
             >
               {isActive && (
                 <motion.span

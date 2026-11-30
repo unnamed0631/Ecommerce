@@ -1,2 +1,7 @@
 [test]
 root = "./server/tests"
+[fmt]
+sortTailwindcss = true
+semi = true
+sortPackageJson = true
+ignorePatterns = ["**/*.lock"]

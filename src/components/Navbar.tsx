@@ -97,7 +97,7 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      className="shadow-md py-3 sticky top-0 z-60 mx-auto"
+      className="sticky top-0 z-60 mx-auto py-3 shadow-md"
       animate={{
         backgroundColor: `rgba(255, 255, 255, ${bgOpacity})`,
         width: `${navWidth}%`,
@@ -109,28 +109,28 @@ const Navbar = () => {
         WebkitBackdropFilter: "blur(10px)",
       }}
     >
-      <div ref={navRef} className="max-w-7xl mx-auto flex flex-col px-4 w-full">
-        <div className="flex items-center justify-between w-full">
-          <Link to="/" className="text-2xl font-bold text-primary noEffect">
+      <div ref={navRef} className="mx-auto flex w-full max-w-7xl flex-col px-4">
+        <div className="flex w-full items-center justify-between">
+          <Link to="/" className="text-primary noEffect text-2xl font-bold">
             AniMerch
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden items-center space-x-8 lg:flex">
             <StyledLink to="/">Home</StyledLink>
             <StyledLink to="/products">Products</StyledLink>
             <StyledLink to="/categories">Categories</StyledLink>
             <Search />
           </div>
 
-          <div className="hidden lg:flex items-center space-x-4">
+          <div className="hidden items-center space-x-4 lg:flex">
             <Link
               to="/cart"
               id="cart"
-              className="p-2 text-gray-500 hover:text-primary relative group"
+              className="hover:text-primary group relative p-2 text-gray-500"
             >
               <ShoppingCart className="h-6 w-6" />
-              <span className="absolute opacity-80 group-hover:opacity-100 duration-200 -top-1 -right-1 bg-orange-400 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-orange-400 text-xs text-white opacity-80 duration-200 group-hover:opacity-100">
                 {state.length}
               </span>
             </Link>
@@ -143,7 +143,7 @@ const Navbar = () => {
                   aria-haspopup="menu"
                   aria-expanded={isUserMenuOpen}
                   aria-label="Account menu"
-                  className="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 bg-white/80 py-1 pl-1 pr-2 text-sm text-gray-700 transition-colors hover:bg-gray-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-full border border-gray-200 bg-white/80 py-1 pr-2 pl-1 text-sm text-gray-700 transition-colors hover:bg-gray-50"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">
                     {avatarInitial}
@@ -199,18 +199,18 @@ const Navbar = () => {
               </div>
             ) : (
               <>
-                <Link to="/account" className="p-2 text-gray-500 hover:text-primary">
+                <Link to="/account" className="hover:text-primary p-2 text-gray-500">
                   <User className="h-6 w-6" />
                 </Link>
                 <Link
                   to="/login"
-                  className="noEffect px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition"
+                  className="noEffect rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="noEffect px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-600 rounded-md hover:bg-indigo-50 transition"
+                  className="noEffect rounded-md border border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 transition hover:bg-indigo-50"
                 >
                   Register
                 </Link>

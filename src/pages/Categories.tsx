@@ -3,7 +3,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { storeCategories } from "@/data/categories";
 
 const Categories = () => (
-  <div className="min-h-screen bg-background">
+  <div className="bg-background min-h-screen">
     <CategoryHero />
 
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
