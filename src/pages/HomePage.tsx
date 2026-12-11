@@ -6,6 +6,7 @@ import { ProductCard } from "@/components";
 import { ProductCardSkeleton } from "@/components/ui/skeletons";
 import Carousel from "@/components/Carousel";
 import { ProductsContext } from "@/context/ProductsContext";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getSiteUrl, useSEO } from "@/lib/seo";
 import type { Product } from "@/types";
 
 const reveal = {
@@ -69,6 +70,24 @@ const ProductRail = ({
 );
 
 const HomePage = () => {
+  useSEO({
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    path: "/",
+    image: "/poster0.jpg",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "AniMerch",
+      url: getSiteUrl(),
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${getSiteUrl()}/products?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  });
+
   const {
     homeProducts,
     homeLoading,

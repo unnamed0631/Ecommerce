@@ -1,7 +1,15 @@
 import LoginForm from "@/components/LoginForm";
 import AnimeFigure from "@/components/AnimeFigure";
+import { useSEO } from "@/lib/seo";
 
 const Login = () => {
+  useSEO({
+    title: "Log in",
+    description: "Log in to your AniMerch account.",
+    path: "/login",
+    noindex: true,
+  });
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <main className="flex flex-1">

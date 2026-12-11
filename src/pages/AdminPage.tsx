@@ -6,6 +6,7 @@ import AdminOverview from "@/components/admin/AdminOverview";
 import AdminProducts from "@/components/admin/AdminProducts";
 import AdminOrders from "@/components/admin/AdminOrders";
 import { BoxIcon, ChartIcon, ReceiptIcon, ShieldIcon } from "@/components/admin/icons";
+import { useSEO } from "@/lib/seo";
 import type { AdminTabId } from "@/types/admin";
 
 interface AdminTab {
@@ -21,6 +22,13 @@ const TABS: AdminTab[] = [
 ];
 
 const AdminPage = () => {
+  useSEO({
+    title: "Admin",
+    description: "AniMerch administration.",
+    path: "/admin",
+    noindex: true,
+  });
+
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<AdminTabId>("overview");
 

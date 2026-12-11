@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
+import { useSEO } from "@/lib/seo";
 
 const PageNotFound = () => {
+  useSEO({
+    title: "Page not found",
+    description: "The page you are looking for does not exist or has moved.",
+    noindex: true,
+  });
+
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-gray-50 px-4 py-16">
       <div className="w-full max-w-lg rounded-2xl bg-white p-10 text-center shadow-sm">

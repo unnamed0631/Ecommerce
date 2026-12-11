@@ -12,6 +12,7 @@ import { ProductCardSkeleton } from "@/components/ui/skeletons";
 import { Search, X } from "lucide-react";
 import { ProductsContext } from "@/context/ProductsContext";
 import { Searchbar, SideSearchBar, ProductGridCard } from "@/components/products";
+import { useSEO } from "@/lib/seo";
 
 const Product = () => {
   const { page = "1" } = useParams();
@@ -33,6 +34,21 @@ const Product = () => {
   } = useContext(ProductsContext);
 
   const currentPage = parseInt(page, 10);
+
+  useSEO({
+    title: searchQuery
+      ? `Search results for “${searchQuery}”`
+      : currentPage > 1
+        ? `Shop all products — page ${currentPage}`
+        : "Shop all products",
+    description: searchQuery
+      ? `Anime figures and collectibles matching “${searchQuery}”.`
+      : "Browse the full AniMerch catalogue of anime figures, collectibles, plushies and merch. Filter by tags, price and rating.",
+    path: `/products${currentPage > 1 ? `/${currentPage}` : ""}${
+      searchQuery ? `?q=${encodeURIComponent(searchQuery)}` : ""
+    }`,
+    noindex: Boolean(searchQuery),
+  });
 
   useEffect(() => {
     const params: Record<string, string> = {};

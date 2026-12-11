@@ -1,0 +1,33 @@
+# AniMerch — crawler policy
+# Google may index the public storefront. Every other crawler is asked to stay
+# out. robots.txt is a polite request, not access control: never rely on it to
+# protect private endpoints (auth, admin, payment are enforced server-side).
+
+User-agent: Googlebot
+Allow: /
+Disallow: /product/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+
+User-agent: Googlebot-Image
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+Allow: /
+Disallow: /product/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+
+# Everyone else (Bing, Yandex, AI scrapers, SEO tools, ...).
+User-agent: *
+Disallow: /
+
+# Google Search Console can also discover it; submit the URL there after deploy.
+Sitemap: https://shop.unnamed.codes/sitemap.xml

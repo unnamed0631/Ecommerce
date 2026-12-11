@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { Check, MapPin } from "lucide-react";
 import Paypal from "@/components/Paypal";
 import ProductImage from "@/components/ui/ProductImage";
+import { useSEO } from "@/lib/seo";
 import {
   fetchProfile,
   getAccessToken,
@@ -109,6 +110,13 @@ const splitName = (value: string | null | undefined): { firstName: string; lastN
 };
 
 const Checkout = () => {
+  useSEO({
+    title: "Checkout",
+    description: "Complete your AniMerch order securely.",
+    path: "/checkout",
+    noindex: true,
+  });
+
   const cart = useSelector((state: RootState) => state.handleCart);
   const [shipping, setShipping] = useState<ShippingInput | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);

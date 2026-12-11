@@ -4,6 +4,7 @@ import { ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag, Trash2 } from "lucid
 import { RootState } from "@/redux/store";
 import { INCREASE_QTY, DECREASE_QTY, DELETE_ITEM } from "@/redux/action";
 import ProductImage from "@/components/ui/ProductImage";
+import { useSEO } from "@/lib/seo";
 import type { CartItem } from "@/types";
 
 const roundCurrency = (value: number): number => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -27,6 +28,13 @@ const Cart = () => {
   );
   const total = roundCurrency(cart.reduce((sum, item) => sum + getLineTotal(item), 0));
   const savings = roundCurrency(subtotal - total);
+
+  useSEO({
+    title: "Your cart",
+    description: "Review the items in your AniMerch cart.",
+    path: "/cart",
+    noindex: true,
+  });
 
   if (cart.length === 0) {
     return (

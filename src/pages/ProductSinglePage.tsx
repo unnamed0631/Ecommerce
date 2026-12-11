@@ -16,6 +16,7 @@ import { StarVotes } from "@/components";
 import { ProductCardSkeleton, ProductImageSkeleton } from "@/components/ui/skeletons";
 import ProductImage from "@/components/ui/ProductImage";
 import { ProductsContext } from "@/context/ProductsContext";
+import { stripHtml, useSEO } from "@/lib/seo";
 import type { Product } from "@/types";
 
 const CDN_PREFIX = "https://resize.cdn.otakumode.com/ex/50.50/shop/product/";
@@ -106,6 +107,20 @@ const ProductSinglePage = () => {
   const currentImageIndex = selectedIndex >= 0 ? selectedIndex : galleryImages.length > 0 ? 0 : -1;
   const hasPreviousImage = currentImageIndex > 0;
   const hasNextImage = currentImageIndex >= 0 && currentImageIndex < galleryImages.length - 1;
+
+  const seoDescription = activeProduct
+    ? stripHtml(activeProduct.description?.body1 ?? "") || `Buy ${activeProduct.title} at AniMerch.`
+    : "View anime figures and collectibles at AniMerch.";
+
+  useSEO({
+    title: activeProduct?.title ?? "Product",
+    description: seoDescription,
+    path: id ? `/product/${id}` : "/products",
+    image: mainImage ? getFullImage(mainImage, MEDIUM_IMAGE_SIZE) : undefined,
+    type: "product",
+    // Demo catalog: product pages are intentionally kept out of search results.
+    noindex: true,
+  });
 
   const selectImage = (index: number) => {
     const src = galleryImages[index];

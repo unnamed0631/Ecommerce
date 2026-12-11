@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { fetchOrders, fetchProfile, getAccessToken, getApiErrorMessage } from "@/api";
 import ProfileTabs from "@/components/profile/ProfileTabs";
 import { ProfileSkeleton } from "@/components/ui/skeletons";
+import { useSEO } from "@/lib/seo";
 import type { Order, Profile as ProfileModel, PublicUser } from "@/types";
 
 const readStoredUser = (): PublicUser | null => {
@@ -29,6 +30,13 @@ const readStoredUser = (): PublicUser | null => {
 };
 
 const Profile = () => {
+  useSEO({
+    title: "Your account",
+    description: "Manage your AniMerch profile, addresses and orders.",
+    path: "/account",
+    noindex: true,
+  });
+
   const hasToken = Boolean(getAccessToken());
   const [user, setUser] = useState<PublicUser | null>(readStoredUser);
   const [profile, setProfile] = useState<ProfileModel | null>(null);

@@ -75,6 +75,7 @@ Frontend (root `.env`):
 VITE_BACK_END_API=http://localhost:8888
 VITE_PAYPAL_CLIENT_ID=your_paypal_client_id
 VITE_DEFAULT_PFP=/assets/main.jpg
+VITE_SITE_URL=https://shop.unnamed.codes
 ```
 
 Backend (root `.env` for local Bun, or `server/.env` for Docker):
@@ -236,6 +237,10 @@ is a working alias of `/products/:page` (query `page` instead of the path segmen
 - [x] Editable profile bio (inline on the overview) and a flat account banner (no gradient).
 - [x] Cart redesign: line totals, accessible quantity controls, savings, and a sticky
       order summary.
+- [x] Crawler policy (`robots.txt`, Google-only indexing, private routes and product
+      detail pages excluded because the catalog is demo data), sitemap, and per-route SEO
+      metadata (title, description, canonical, Open Graph, Twitter cards, WebSite JSON-LD)
+      via `src/lib/seo.ts`.
 
 ### Next
 

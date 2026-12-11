@@ -38,6 +38,7 @@ services:
       args:
         VITE_PAYPAL_CLIENT_ID: ${VITE_PAYPAL_CLIENT_ID:-}
         VITE_DEFAULT_PFP: ${VITE_DEFAULT_PFP:-/assets/main.jpg}
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://shop.unnamed.codes}
     container_name: ecommerce-client
     ports:
       - "3003:80"
