@@ -63,7 +63,7 @@ async function start(): Promise<void> {
 
   const server = Bun.serve({
     development: Bun.env.NODE_ENV !== "production",
-    hostname: "localhost",
+    hostname: "0.0.0.0",
     port: env.PORT ?? 3000,
     fetch: app.fetch,
     maxRequestBodySize: 16 * 1024 * 1024,

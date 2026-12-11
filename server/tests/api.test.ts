@@ -1940,12 +1940,25 @@ describe("Ecommerce API", () => {
     order.status = "CREATED";
   });
 
+  test("GET /payment/config reports the PayPal mode", async () => {
+    const response = await app.request("/payment/config");
+    const body = await readJsonObject(response);
+
+    expect(response.status).toBe(200);
+    expect(body.mock).toBe(false);
+  });
+
   test("PAYPAL_MOCK=true returns deterministic mock orders through aliases", async () => {
     Bun.env.PAYPAL_MOCK = "true";
     resetEnvCacheForTests();
     resetPayPalTokenCacheForTests();
 
     try {
+      const configResponse = await app.request("/payment/config");
+      const configBody = await readJsonObject(configResponse);
+
+      expect(configBody.mock).toBe(true);
+
       const createKey = "mock-order-key";
       const beforeCreateCalls = paypalCreateCount;
       const createResponse = await jsonRequest(

@@ -156,6 +156,7 @@ Base path: `/` (frontend Docker proxy exposes it under `/api/`).
 | `GET`    | `/orders/:id`                 | Owned order (auth)           |
 | `POST`   | `/payment/orders`             | Create PayPal order          |
 | `POST`   | `/payment/orders/:id/capture` | Capture PayPal order         |
+| `GET`    | `/payment/config`             | Reports PayPal mock mode     |
 | `GET`    | `/admin/stats`                | Dashboard counters (admin)   |
 | `GET`    | `/admin/products`             | Search/paginate (admin)      |
 | `POST`   | `/admin/products`             | Create product (admin)       |
@@ -191,6 +192,12 @@ is a working alias of `/products/:page` (query `page` instead of the path segmen
 - `INSTRUMENT_DECLINED` stays retryable and the UI calls `actions.restart()`.
 - The client reuses one create key per checkout attempt and a deterministic
   `capture:<orderId>` key.
+- `PAYPAL_MOCK=true` returns `MOCK-*` order ids. A mock id sent to the real PayPal SDK
+  fails with `INVALID_RESOURCE_ID`, so the storefront reads `GET /payment/config` and
+  renders a local **Simulate payment** flow instead of the SDK. For real sandbox/live
+  checkout set `PAYPAL_MOCK=false` with matching credentials: frontend
+  `VITE_PAYPAL_CLIENT_ID` and server `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` from the
+  same PayPal app.
 
 ## Progress
 
@@ -224,6 +231,11 @@ is a working alias of `/products/:page` (query `page` instead of the path segmen
 - [x] One `ProductImage` component everywhere a catalog image renders (cards, gallery
       thumbnails, related, cart, checkout, search, category art): pulsing placeholder until
       the image decodes, fade-in, and an explicit fallback when the CDN fails.
+- [x] Checkout reuses saved profile addresses, can save a new one to MongoDB, and prefills
+      name/email from the account. Address add/edit/delete stays in Profile → Addresses.
+- [x] Editable profile bio (inline on the overview) and a flat account banner (no gradient).
+- [x] Cart redesign: line totals, accessible quantity controls, savings, and a sticky
+      order summary.
 
 ### Next
 

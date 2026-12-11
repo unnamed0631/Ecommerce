@@ -35,7 +35,14 @@ const ProfileTabs = ({
   const renderContent = () => {
     switch (activeTab) {
       case "profile":
-        return <ProfileOverview user={user} profile={profile} orders={orders} />;
+        return (
+          <ProfileOverview
+            user={user}
+            profile={profile}
+            orders={orders}
+            onProfileUpdate={onProfileUpdate}
+          />
+        );
       case "settings":
         return <SettingsForm user={user} onUserUpdate={onUserUpdate} />;
       case "addresses":

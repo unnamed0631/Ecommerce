@@ -211,6 +211,10 @@ export interface CreatePaymentOrderPayload {
   shipping?: ShippingInput;
 }
 
+export interface PaymentConfig {
+  mock: boolean;
+}
+
 export interface PayPalErrorDetail {
   issue?: string;
   description?: string;

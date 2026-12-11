@@ -30,6 +30,22 @@ test.describe("account", () => {
     await expect(page.getByRole("button", { name: "Save changes" })).toBeVisible();
   });
 
+  test("edits the bio inline", async ({ page }) => {
+    await mockLoggedInAccount(page);
+    await page.goto("/account");
+
+    await expect(page.getByText("Anime collector and coffee enthusiast.")).toBeVisible();
+    await page.getByRole("button", { name: "Edit bio" }).click();
+
+    const textarea = page.getByLabel("Bio");
+    await expect(textarea).toHaveValue("Anime collector and coffee enthusiast.");
+    await textarea.fill("Collecting scale figures since 2019.");
+    await page.getByRole("button", { name: "Save bio" }).click();
+
+    await expect(page.getByText("Collecting scale figures since 2019.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Edit bio" })).toBeVisible();
+  });
+
   test("address editor is a viewport-wide modal and saves", async ({ page }) => {
     await mockLoggedInAccount(page);
     await page.goto("/account");

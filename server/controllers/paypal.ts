@@ -2,6 +2,7 @@ import { Hono, type Context } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import mongoose from "mongoose";
 import { z } from "zod";
+import { getEnv } from "../env.ts";
 import { isDuplicateKeyError } from "../lib/errors.ts";
 import { readRequestBody } from "../lib/request.ts";
 import { paymentRateLimiter } from "../middleware/rateLimit.ts";
@@ -601,6 +602,13 @@ async function handleCaptureOrder(c: Context<AppEnv>): Promise<Response> {
     return c.json({ error: "Failed to capture order" }, 500);
   }
 }
+
+app.get("/config", (c) => {
+  // The storefront uses this to decide between the real PayPal SDK and the
+  // local mock flow. Never send a MOCK-* order id to the real SDK: PayPal
+  // rejects it with INVALID_RESOURCE_ID.
+  return c.json({ mock: getEnv().PAYPAL_MOCK });
+});
 
 app.post("/orders", paymentRateLimiter, handleCreateOrder);
 app.post("/api/orders", paymentRateLimiter, handleCreateOrder);

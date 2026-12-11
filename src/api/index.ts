@@ -13,6 +13,7 @@ import type {
   CreatePaymentOrderPayload,
   Order,
   PayPalOrderResponse,
+  PaymentConfig,
   Product,
   ProductsResponse,
   Profile,
@@ -252,6 +253,14 @@ export const fetchOrder = (id: string): Promise<Order> =>
   authApi.get(`/orders/${id}`).then((res) => res.data);
 
 // ==================== Payment ====================
+
+/**
+ * Reports whether the API is running PayPal in mock mode. When it is, the
+ * storefront must use the local mock flow instead of the real PayPal SDK,
+ * because mock order ids are not valid PayPal resources.
+ */
+export const fetchPaymentConfig = (): Promise<PaymentConfig> =>
+  api.get("/payment/config").then((res) => res.data);
 
 /**
  * Creates a PayPal order. The idempotency key is sent both as the

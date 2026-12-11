@@ -35,6 +35,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_PAYPAL_CLIENT_ID: ${VITE_PAYPAL_CLIENT_ID:-}
+        VITE_DEFAULT_PFP: ${VITE_DEFAULT_PFP:-/assets/main.jpg}
     container_name: ecommerce-client
     ports:
       - "3003:80"
@@ -61,6 +64,8 @@ services:
       - "8888"
     env_file:
       - ./server/.env
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
     depends_on:
       mongo:
         condition: service_healthy

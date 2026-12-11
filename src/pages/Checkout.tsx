@@ -1,19 +1,29 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import toast from "react-hot-toast";
+import { Check, MapPin } from "lucide-react";
 import Paypal from "@/components/Paypal";
 import ProductImage from "@/components/ui/ProductImage";
+import {
+  fetchProfile,
+  getAccessToken,
+  getApiErrorMessage,
+  getStoredUser,
+  updateProfile,
+} from "@/api";
 import type { RootState } from "@/redux/store";
-import type { CartItem, ShippingInput } from "@/types";
+import type { Address, CartItem, Profile, ShippingInput } from "@/types";
 
 const checkoutSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required"),
   lastName: z.string().trim().min(1, "Last name is required"),
   email: z.string().trim().min(1, "Email is required").email("Please enter a valid email address"),
   address: z.string().trim().min(1, "Street address is required"),
+  apt: z.string().trim().optional(),
   city: z.string().trim().min(1, "City is required"),
   state: z.string().trim().min(1, "State/region is required"),
   postalCode: z.string().trim().min(1, "Postal code is required"),
@@ -21,6 +31,20 @@ const checkoutSchema = z.object({
 });
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
+
+const NEW_ADDRESS = "new";
+
+const emptyForm: CheckoutFormData = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  address: "",
+  apt: "",
+  city: "",
+  state: "",
+  postalCode: "",
+  country: "",
+};
 
 const roundCurrency = (value: number): number => Math.round((value + Number.EPSILON) * 100) / 100;
 
@@ -40,42 +64,184 @@ const inputClasses = (hasError: boolean): string =>
 
 const errorClasses = "mt-1 text-sm text-red-600";
 
+const sameAddress = (a: Address, b: Address): boolean =>
+  [a.street, a.apt ?? "", a.city, a.state, a.zip, a.country]
+    .map((value) => value.trim().toLowerCase())
+    .join("|") ===
+  [b.street, b.apt ?? "", b.city, b.state, b.zip, b.country]
+    .map((value) => value.trim().toLowerCase())
+    .join("|");
+
+const toShipping = (data: CheckoutFormData): ShippingInput => {
+  const apt = data.apt?.trim();
+
+  return {
+    name: `${data.firstName} ${data.lastName}`.trim(),
+    line1: data.address.trim(),
+    ...(apt ? { line2: apt } : {}),
+    city: data.city.trim(),
+    state: data.state.trim(),
+    postalCode: data.postalCode.trim(),
+    country: data.country.trim(),
+  };
+};
+
+const fromAddress = (data: CheckoutFormData, id: string): Address => {
+  const apt = data.apt?.trim();
+
+  return {
+    id,
+    street: data.address.trim(),
+    ...(apt ? { apt } : {}),
+    city: data.city.trim(),
+    state: data.state.trim(),
+    zip: data.postalCode.trim(),
+    country: data.country.trim(),
+  };
+};
+
+const splitName = (value: string | null | undefined): { firstName: string; lastName: string } => {
+  const parts = (value ?? "").trim().split(/\s+/).filter(Boolean);
+
+  if (parts.length === 0) return { firstName: "", lastName: "" };
+
+  return { firstName: parts[0] ?? "", lastName: parts.slice(1).join(" ") };
+};
+
 const Checkout = () => {
   const cart = useSelector((state: RootState) => state.handleCart);
   const [shipping, setShipping] = useState<ShippingInput | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [selectedAddressId, setSelectedAddressId] = useState<string>(NEW_ADDRESS);
+  const [saveAddress, setSaveAddress] = useState(true);
+  const [savingAddress, setSavingAddress] = useState(false);
+  const [profileNotice, setProfileNotice] = useState("");
 
   const {
     register,
     handleSubmit,
+    reset,
+    getValues,
     formState: { errors },
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      address: "",
-      city: "",
-      state: "",
-      postalCode: "",
-      country: "",
-    },
+    defaultValues: emptyForm,
   });
+
+  const isLoggedIn = Boolean(getAccessToken());
+
+  // Reuse the account's saved name, email and address the first time the page
+  // opens, so repeat customers only confirm instead of retyping everything.
+  useEffect(() => {
+    if (!isLoggedIn) return;
+
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const result = await fetchProfile();
+        if (cancelled) return;
+
+        setProfile(result);
+
+        const user = getStoredUser();
+        const { firstName, lastName } = splitName(user?.username);
+        const saved = result.addresses[0];
+
+        setSelectedAddressId(saved?.id ?? NEW_ADDRESS);
+        reset({
+          firstName,
+          lastName,
+          email: user?.email ?? "",
+          address: saved?.street ?? "",
+          apt: saved?.apt ?? "",
+          city: saved?.city ?? "",
+          state: saved?.state ?? "",
+          postalCode: saved?.zip ?? "",
+          country: saved?.country ?? "",
+        });
+      } catch (error) {
+        if (!cancelled) {
+          setProfileNotice(getApiErrorMessage(error, "Could not load your saved addresses."));
+        }
+      }
+    };
+
+    void load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoggedIn, reset]);
 
   const total = useMemo(
     () => roundCurrency(cart.reduce((sum, item) => sum + getLineTotal(item), 0)),
     [cart],
   );
 
-  const onContinue = (data: CheckoutFormData) => {
-    setShipping({
-      name: `${data.firstName} ${data.lastName}`.trim(),
-      line1: data.address,
-      city: data.city,
-      state: data.state,
-      postalCode: data.postalCode,
-      country: data.country,
+  const addresses = profile?.addresses ?? [];
+
+  const chooseAddress = (address: Address | null) => {
+    if (!address) {
+      setSelectedAddressId(NEW_ADDRESS);
+      reset({
+        ...getValues(),
+        address: "",
+        apt: "",
+        city: "",
+        state: "",
+        postalCode: "",
+        country: "",
+      });
+      return;
+    }
+
+    setSelectedAddressId(address.id);
+    reset({
+      ...getValues(),
+      address: address.street,
+      apt: address.apt ?? "",
+      city: address.city,
+      state: address.state,
+      postalCode: address.zip,
+      country: address.country,
     });
+  };
+
+  const persistAddress = async (data: CheckoutFormData): Promise<void> => {
+    if (!isLoggedIn || !saveAddress) return;
+
+    setSavingAddress(true);
+
+    try {
+      const existing = profile?.addresses ?? [];
+      const id = selectedAddressId === NEW_ADDRESS ? crypto.randomUUID() : selectedAddressId;
+      const candidate = fromAddress(data, id);
+
+      if (selectedAddressId === NEW_ADDRESS) {
+        const duplicate = existing.find((address) => sameAddress(address, candidate));
+
+        if (duplicate) {
+          setSelectedAddressId(duplicate.id);
+          return;
+        }
+      }
+
+      const nextAddresses = [...existing.filter((address) => address.id !== id), candidate];
+      const updated = await updateProfile({ addresses: nextAddresses });
+
+      setProfile(updated);
+      setSelectedAddressId(id);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Could not save this address to your account."));
+    } finally {
+      setSavingAddress(false);
+    }
+  };
+
+  const onContinue = async (data: CheckoutFormData) => {
+    setShipping(toShipping(data));
+    await persistAddress(data);
   };
 
   if (cart.length === 0) {
@@ -104,6 +270,79 @@ const Checkout = () => {
           <div className="space-y-6">
             <div className="rounded-lg bg-white p-6 shadow">
               <h2 className="mb-4 text-xl font-semibold text-gray-900">Shipping Information</h2>
+
+              {isLoggedIn && addresses.length > 0 && (
+                <fieldset className="mb-6">
+                  <legend className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                    <MapPin className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                    Ship to a saved address
+                  </legend>
+
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {addresses.map((address) => {
+                      const isSelected = selectedAddressId === address.id;
+
+                      return (
+                        <label
+                          key={address.id}
+                          className={`relative flex cursor-pointer gap-3 rounded-lg border p-3 text-sm transition-colors ${
+                            isSelected
+                              ? "border-indigo-500 bg-indigo-50/60 ring-1 ring-indigo-500"
+                              : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="saved-address"
+                            value={address.id}
+                            checked={isSelected}
+                            onChange={() => chooseAddress(address)}
+                            className="sr-only"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                              isSelected ? "border-indigo-600 bg-indigo-600" : "border-gray-300"
+                            }`}
+                          >
+                            {isSelected && <Check className="h-3 w-3 text-white" />}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block font-medium text-gray-900">
+                              {address.street}
+                              {address.apt ? `, ${address.apt}` : ""}
+                            </span>
+                            <span className="mt-0.5 block text-gray-600">
+                              {address.city}, {address.state} {address.zip}
+                            </span>
+                            <span className="block text-gray-500">{address.country}</span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => chooseAddress(null)}
+                      className={`text-sm font-medium ${
+                        selectedAddressId === NEW_ADDRESS
+                          ? "text-indigo-700"
+                          : "text-gray-600 hover:text-gray-900"
+                      }`}
+                    >
+                      Use a different address
+                    </button>
+                    <Link
+                      to="/profile"
+                      className="text-sm font-medium text-indigo-600 hover:text-indigo-800"
+                    >
+                      Manage addresses
+                    </Link>
+                  </div>
+                </fieldset>
+              )}
 
               <form onSubmit={handleSubmit(onContinue)} className="space-y-4" noValidate>
                 <div className="grid grid-cols-2 gap-4">
@@ -161,6 +400,19 @@ const Checkout = () => {
                     {...register("address")}
                   />
                   {errors.address && <p className={errorClasses}>{errors.address.message}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor="apt" className="block text-sm font-medium text-gray-700">
+                    Apartment, suite, etc. <span className="text-gray-400">(optional)</span>
+                  </label>
+                  <input
+                    id="apt"
+                    type="text"
+                    autoComplete="address-line2"
+                    className={inputClasses(false)}
+                    {...register("apt")}
+                  />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -223,11 +475,46 @@ const Checkout = () => {
                   </div>
                 </div>
 
+                {isLoggedIn ? (
+                  <label className="flex items-start gap-3 rounded-lg bg-gray-50 p-3 text-sm text-gray-700">
+                    <input
+                      type="checkbox"
+                      checked={saveAddress}
+                      onChange={(event) => setSaveAddress(event.target.checked)}
+                      className="mt-0.5 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                    />
+                    <span>
+                      Save this address to my account
+                      <span className="mt-0.5 block text-xs text-gray-500">
+                        It will be available next time. Edit or delete it under Profile → Addresses.
+                      </span>
+                    </span>
+                  </label>
+                ) : (
+                  <p className="rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
+                    <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-800">
+                      Sign in
+                    </Link>{" "}
+                    to save this address and skip the form next time.
+                  </p>
+                )}
+
+                {profileNotice && (
+                  <p className="text-sm text-amber-700" role="status">
+                    {profileNotice}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-gray-900 px-4 py-3 font-medium text-white transition-colors hover:bg-gray-800"
+                  disabled={savingAddress}
+                  className="w-full rounded-lg bg-gray-900 px-4 py-3 font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {shipping ? "Update shipping details" : "Continue to payment"}
+                  {savingAddress
+                    ? "Saving..."
+                    : shipping
+                      ? "Update shipping details"
+                      : "Continue to payment"}
                 </button>
 
                 {shipping && (

@@ -110,6 +110,14 @@ export async function mockProductsApi(
     });
   });
 
+  await page.route(/\/payment\/config$/, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ mock: true }),
+    });
+  });
+
   await page.route(/\/products\/product\/([^/?]+)$/, async (route) => {
     const id = new URL(route.request().url()).pathname.split("/").pop();
     const product = products.find((item) => item._id === id);
