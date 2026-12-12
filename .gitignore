@@ -47,3 +47,6 @@ blob-report/
 
 # Stores VSCode versions used for testing VSCode extensions
 .vscode-test
+
+# Local agent notes (kept out of the public repo)
+AGENTS.md
