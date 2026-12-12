@@ -8,7 +8,7 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["dist/**", "cache.json", "server/public/**"],
+    ignorePatterns: ["dist/**", "server/public/**"],
   },
   lint: {
     ignorePatterns: ["dist/**", "server/**"],
