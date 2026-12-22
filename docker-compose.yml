@@ -1,6 +1,6 @@
 services:
   mongo:
-    image: mongo:7
+    image: mongo:8.3
     container_name: ecommerce-mongo
     restart: unless-stopped
     volumes:
@@ -15,7 +15,7 @@ services:
       start_period: 20s
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     container_name: ecommerce-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
