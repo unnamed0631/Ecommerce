@@ -4,7 +4,7 @@ FROM oven/bun:1.5.0 AS builder
 WORKDIR /app
 
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production
+RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile --production
 
 # ── Stage 2: Production ─────────────────────────────
 FROM oven/bun:1.5.0-slim AS production

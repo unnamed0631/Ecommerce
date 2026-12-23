@@ -61,8 +61,8 @@ async function start(): Promise<void> {
 
   spinner.succeed("All services connected");
 
+  // Bun 1.5+ defaults Bun.serve() to production; `bun --hot` / `--watch` keep dev mode.
   const server = Bun.serve({
-    development: Bun.env.NODE_ENV !== "production",
     hostname: "0.0.0.0",
     port: env.PORT ?? 3000,
     fetch: app.fetch,

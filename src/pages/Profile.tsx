@@ -56,10 +56,10 @@ const Profile = () => {
     setError("");
 
     const load = async () => {
-      const [profileResult, ordersResult] = await Promise.allSettled([
-        fetchProfile(),
-        fetchOrders(),
-      ]);
+      const { profile: profileResult, orders: ordersResult } = await Promise.allSettledKeyed({
+        profile: fetchProfile(),
+        orders: fetchOrders(),
+      });
 
       if (cancelled) return;
 

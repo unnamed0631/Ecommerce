@@ -58,13 +58,13 @@ app.use("*", authenticate, authorizeRole("ADMIN"));
 
 app.get("/stats", async (c) => {
   try {
-    const [products, orders, completedOrders, pendingOrders, lowStock] = await Promise.all([
-      Product.countDocuments({}),
-      Order.countDocuments({}),
-      Order.find({ status: "COMPLETED" }).select("amount"),
-      Order.countDocuments({ status: "PENDING" }),
-      Product.countDocuments({ inStock: false }),
-    ]);
+    const { products, orders, completedOrders, pendingOrders, lowStock } = await Promise.allKeyed({
+      products: Product.countDocuments({}),
+      orders: Order.countDocuments({}),
+      completedOrders: Order.find({ status: "COMPLETED" }).select("amount"),
+      pendingOrders: Order.countDocuments({ status: "PENDING" }),
+      lowStock: Product.countDocuments({ inStock: false }),
+    });
 
     const revenue = completedOrders.reduce((total, order) => {
       const value = Number.parseFloat(order.amount.value);
@@ -100,13 +100,13 @@ app.get("/products", async (c) => {
   }
 
   try {
-    const [products, totalProducts] = await Promise.all([
-      Product.find(filter)
+    const { products, totalProducts } = await Promise.allKeyed({
+      products: Product.find(filter)
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit),
-      Product.countDocuments(filter),
-    ]);
+      totalProducts: Product.countDocuments(filter),
+    });
 
     return c.json({
       page,
@@ -229,14 +229,14 @@ app.get("/orders", async (c) => {
   }
 
   try {
-    const [orders, totalOrders] = await Promise.all([
-      Order.find(filter)
+    const { orders, totalOrders } = await Promise.allKeyed({
+      orders: Order.find(filter)
         .sort({ createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .select("-createResponse -captureResponse"),
-      Order.countDocuments(filter),
-    ]);
+      totalOrders: Order.countDocuments(filter),
+    });
 
     return c.json({
       page,

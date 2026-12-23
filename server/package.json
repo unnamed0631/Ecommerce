@@ -10,7 +10,7 @@
   "main": "server.ts",
   "scripts": {
     "test": "bun test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check",
     "dev": "bun --hot server.ts",
     "start": "bun server.ts",
     "format": "bun fmt"
