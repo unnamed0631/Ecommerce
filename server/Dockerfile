@@ -1,5 +1,5 @@
 # ── Stage 1: Build ──────────────────────────────────
-FROM oven/bun:1 AS builder
+FROM oven/bun:1.5.0 AS builder
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
 # ── Stage 2: Production ─────────────────────────────
-FROM oven/bun:1-slim AS production
+FROM oven/bun:1.5.0-slim AS production
 
 WORKDIR /app
 
